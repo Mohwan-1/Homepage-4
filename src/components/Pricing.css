@@ -1,0 +1,328 @@
+/* 요금제 섹션 스타일 */
+.pricing {
+  background: linear-gradient(180deg, var(--bg-light) 0%, var(--white) 100%);
+}
+
+.pricing__header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.pricing__subtitle {
+  font-size: var(--font-large);
+  color: var(--text-light);
+  margin-top: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* 요금제 카드들 */
+.pricing__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 40px;
+  margin-bottom: 80px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing-card {
+  background: var(--white);
+  border-radius: 25px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card--popular {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.pricing-card--popular::before {
+  background: linear-gradient(90deg, var(--primary-color), #FF5252);
+  height: 8px;
+}
+
+.pricing-card--popular:hover {
+  transform: scale(1.05) translateY(-5px);
+}
+
+/* 인기 배지 */
+.pricing-card__badge {
+  position: absolute;
+  top: -15px;
+  right: 30px;
+  background: linear-gradient(135deg, var(--primary-color), #FF5252);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: var(--font-small);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  animation: pulse 2s infinite;
+}
+
+/* 카드 헤더 */
+.pricing-card__header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.pricing-card__icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.pricing-card__name {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+}
+
+.price__amount {
+  font-size: var(--font-hero);
+  font-weight: 900;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.price__period {
+  font-size: var(--font-large);
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* 기능 목록 */
+.pricing-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-size: var(--font-medium);
+  line-height: 1.5;
+}
+
+.feature:last-child {
+  margin-bottom: 0;
+}
+
+.feature__icon {
+  color: var(--secondary-color);
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature__text {
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* 버튼 */
+.pricing-card__button {
+  width: 100%;
+  margin-top: auto;
+  border-radius: 15px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card--popular .pricing-card__button {
+  background: linear-gradient(135deg, var(--primary-color), #FF5252);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+}
+
+.pricing-card--popular .pricing-card__button:hover {
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+/* 추가 안내 */
+.pricing__notice {
+  text-align: center;
+}
+
+.notice__card {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 230, 109, 0.1));
+  border: 2px solid var(--secondary-color);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.notice__card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(78, 205, 196, 0.05) 0%, transparent 70%);
+  animation: rotate 15s linear infinite;
+}
+
+.notice__title {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.notice__icon {
+  font-size: 28px;
+}
+
+.notice__content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.notice__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--font-medium);
+  color: var(--text-dark);
+  font-weight: 500;
+  text-align: left;
+}
+
+.notice__check {
+  color: var(--secondary-color);
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 태블릿 반응형 */
+@media (max-width: 768px) {
+  .pricing__plans {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+
+  .pricing-card {
+    padding: 30px 25px;
+  }
+
+  .pricing-card--popular {
+    transform: none;
+  }
+
+  .pricing-card--popular:hover {
+    transform: translateY(-5px);
+  }
+
+  .pricing-card__badge {
+    right: 20px;
+    top: -12px;
+    padding: 8px 16px;
+  }
+
+  .price__amount {
+    font-size: 36px;
+  }
+
+  .notice__card {
+    padding: 30px 25px;
+  }
+
+  .notice__content {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* 모바일 반응형 */
+@media (max-width: 480px) {
+  .pricing__plans {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 50px;
+  }
+
+  .pricing-card {
+    padding: 25px 20px;
+  }
+
+  .pricing-card__icon {
+    font-size: 40px;
+  }
+
+  .pricing-card__name {
+    font-size: var(--font-large);
+  }
+
+  .price__amount {
+    font-size: 32px;
+  }
+
+  .feature {
+    font-size: var(--font-small);
+  }
+
+  .notice__card {
+    padding: 25px 20px;
+  }
+
+  .notice__title {
+    font-size: var(--font-large);
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .notice__item {
+    font-size: var(--font-small);
+  }
+}

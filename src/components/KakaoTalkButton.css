@@ -1,0 +1,326 @@
+/* 카카오톡 버튼 스타일 - 챗봇 대체 예정으로 임시 숨김 */
+.kakao-talk-button {
+  position: fixed;
+  bottom: 30px;
+  right: 20px;
+  z-index: 999;
+  animation: slideInRight 0.5s ease-out;
+  /* 임시 숨김 처리 - 챗봇 구현 후 아래 3줄 삭제 */
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 메인 버튼 */
+.kakao-button {
+  background: linear-gradient(135deg, #FFE812, #FDD835);
+  color: #3D1A00;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 232, 18, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-width: 140px;
+  font-family: inherit;
+}
+
+.kakao-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 25px rgba(255, 232, 18, 0.6);
+  background: linear-gradient(135deg, #FDD835, #FFE812);
+}
+
+.kakao-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 버튼 아이콘 */
+.button__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.kakao-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(61, 26, 0, 0.2));
+}
+
+/* 버튼 텍스트 */
+.button__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.button__main {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #3D1A00;
+}
+
+.button__sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8B4513;
+  line-height: 1;
+}
+
+/* 이팩트 에팩트 */
+.kakao-button__effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: ripple 2s infinite;
+}
+
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.7;
+  }
+  50% {
+    width: 120px;
+    height: 120px;
+    opacity: 0.3;
+  }
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+/* 툴팅 */
+.kakao-tooltip {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.kakao-tooltip--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tooltip__content {
+  background: var(--white);
+  border: 2px solid #FFE812;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 220px;
+  position: relative;
+  animation: bounce 0.5s ease-out;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tooltip__text {
+  font-size: 13px;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+
+.tooltip__cta {
+  text-align: center;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #FFE812, #FDD835);
+  border-radius: 8px;
+  color: #3D1A00;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 툴팅 화살표 */
+.tooltip__arrow {
+  position: absolute;
+  bottom: -8px;
+  right: 30px;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border-right: 2px solid #FFE812;
+  border-bottom: 2px solid #FFE812;
+  transform: rotate(45deg);
+}
+
+/* 하트 비트 애니메이션 */
+.kakao-button::before {
+  content: '💛';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 12px;
+  animation: heartbeat 2s infinite;
+  opacity: 0.8;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .kakao-talk-button {
+    bottom: 25px;
+    right: 15px;
+  }
+
+  .kakao-button {
+    padding: 12px 16px;
+    min-width: 120px;
+  }
+
+  .button__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .button__main {
+    font-size: 12px;
+  }
+
+  .button__sub {
+    font-size: 10px;
+  }
+
+  .tooltip__content {
+    width: 200px;
+    padding: 15px;
+  }
+
+  .tooltip__text {
+    font-size: 12px;
+  }
+
+  .tooltip__cta {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kakao-talk-button {
+    bottom: 20px;
+    right: 10px;
+  }
+
+  .kakao-button {
+    padding: 10px 12px;
+    min-width: 100px;
+    border-radius: 20px;
+  }
+
+  .button__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .button__main {
+    font-size: 11px;
+  }
+
+  .button__sub {
+    font-size: 9px;
+  }
+
+  .tooltip__content {
+    width: 180px;
+    padding: 12px;
+    right: -30px;
+  }
+
+  .tooltip__arrow {
+    right: 50px;
+  }
+
+  .tooltip__text {
+    font-size: 11px;
+  }
+
+  .tooltip__cta {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+}
+
+/* 접근성 향상 */
+.kakao-button:focus {
+  outline: 3px solid rgba(255, 232, 18, 0.5);
+  outline-offset: 2px;
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-reduced-motion: reduce) {
+  .kakao-button__effect {
+    animation: none;
+  }
+  
+  .kakao-button::before {
+    animation: none;
+  }
+  
+  .kakao-talk-button {
+    animation: none;
+  }
+  
+  .tooltip__content {
+    animation: none;
+  }
+}

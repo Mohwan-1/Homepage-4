@@ -1,0 +1,38 @@
+/* 글로벌 스타일 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 쿠키 알림 스타일 */
+.cookie-notice {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(44, 62, 80, 0.95);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  z-index: 1000;
+  font-size: 14px;
+}
+
+.cookie-notice button {
+  background: #FF6B6B;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.cookie-notice button:hover {
+  background: #FF5252;
+}
